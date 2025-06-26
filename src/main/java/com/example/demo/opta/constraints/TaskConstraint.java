@@ -1,5 +1,6 @@
 package com.example.demo.opta.constraints;
 
+import com.example.demo.opta.entity.Device;
 import com.example.demo.opta.entity.DeviceAbility;
 import com.example.demo.opta.entity.SubTask;
 import org.optaplanner.core.api.score.buildin.bendable.BendableScore;
@@ -22,11 +23,14 @@ public class TaskConstraint implements ConstraintProvider {
         return new Constraint[]{
                 abilityConstraint(constraintFactory),
                 timeConstraint(constraintFactory),
-                taskOrderConstraint(constraintFactory)
+                taskOrderConstraint(constraintFactory),
+                minimizeMakespan(constraintFactory),
+                deviceTaskConstraint(constraintFactory)
         };
     }
 
     private Constraint abilityConstraint(ConstraintFactory constraintFactory) {
+        //任务选择的设备需要有对应能力
         return constraintFactory.forEach(SubTask.class)
                 .filter(subTask -> {
                     if (subTask.getDevice() == null) {
@@ -44,22 +48,40 @@ public class TaskConstraint implements ConstraintProvider {
     }
 
     private Constraint timeConstraint(ConstraintFactory constraintFactory) {
+        //同一个设备的子任务时间上不能有冲突
         return constraintFactory.forEachUniquePair(SubTask.class)
                 .filter((o1, o2) -> o1.getDevice() != null && o2.getDevice() != null)
                 .filter((o1, o2) -> o1.getDevice().getDeviceId().equals(o2.getDevice().getDeviceId()))
-                .filter((o1, o2) -> o1.getPlanEndTime() >= o2.getPlanStartTime() && o1.getPlanStartTime() <= o2.getPlanEndTime())
+                .filter((o1, o2) -> o1.getPlanEndTime() > o2.getPlanStartTime() && o1.getPlanStartTime() < o2.getPlanEndTime())
                 .penalize(BendableScore.ofHard(BENDABLE_SCORE_HARD_LEVELS_SIZE, BENDABLE_SCORE_SOFT_LEVELS_SIZE, 0, 2))
                 .asConstraint("timeConstraint");
     }
 
     private Constraint taskOrderConstraint(ConstraintFactory constraintFactory) {
+        //同一个设备子任务间保证有序
         return constraintFactory.forEachUniquePair(SubTask.class)
                 .filter((o1, o2) -> o1.getDevice() != null && o2.getDevice() != null)
                 .filter((o1, o2) -> o1.getTaskCode().equals(o2.getTaskCode()))
-                .filter((o1, o2) -> o1.getSort() < o2.getSort() && o1.getPlanStartTime() >= o2.getPlanEndTime())
+                .filter((o1, o2) -> o1.getSort() < o2.getSort() && o1.getPlanStartTime() > o2.getPlanStartTime())
                 .penalize(BendableScore.ofHard(BENDABLE_SCORE_HARD_LEVELS_SIZE, BENDABLE_SCORE_SOFT_LEVELS_SIZE, 0, 1))
                 .asConstraint("taskOrderConstraint");
     }
 
+    private Constraint minimizeMakespan(ConstraintFactory constraintFactory) {
+        //总时长最小
+        return constraintFactory.forEach(Device.class)
+                .penalize(BendableScore.ofSoft(BENDABLE_SCORE_HARD_LEVELS_SIZE, BENDABLE_SCORE_SOFT_LEVELS_SIZE, 1, 1),
+                        device -> device.getEndTime() * device.getEndTime())
+                .asConstraint("Minimize makespan, latest ending employee first");
+    }
 
+    private Constraint deviceTaskConstraint(ConstraintFactory constraintFactory) {
+        //同一个父任务只能由一台设备运行
+        return constraintFactory.forEachUniquePair(SubTask.class)
+                .filter((o1, o2) -> o1.getDevice() != null && o2.getDevice() != null)
+                .filter((o1, o2) -> o1.getTaskCode().equals(o2.getTaskCode()))
+                .filter((o1, o2) -> !o1.getDevice().getDeviceId().equals(o2.getDevice().getDeviceId()))
+                .penalize(BendableScore.ofHard(BENDABLE_SCORE_HARD_LEVELS_SIZE, BENDABLE_SCORE_SOFT_LEVELS_SIZE, 0, 1))
+                .asConstraint("deviceTaskConstraint");
+    }
 }

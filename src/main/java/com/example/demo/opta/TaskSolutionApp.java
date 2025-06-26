@@ -14,9 +14,7 @@ import org.optaplanner.core.config.solver.EnvironmentMode;
 import org.optaplanner.core.config.solver.SolverConfig;
 
 import java.time.Duration;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 public class TaskSolutionApp {
 
@@ -26,11 +24,12 @@ public class TaskSolutionApp {
                 .withSolutionClass(TaskSolution.class)
                 .withEntityClasses(SubTask.class, Device.class)
                 .withConstraintProviderClass(TaskConstraint.class)
-                .withPhases(new ExhaustiveSearchPhaseConfig(), new LocalSearchPhaseConfig())
+
+//                .withPhases(new ExhaustiveSearchPhaseConfig(), new LocalSearchPhaseConfig())
 //                .withPhases(new ConstructionHeuristicPhaseConfig(), new LocalSearchPhaseConfig())
                 // The solver runs only for 5 seconds on this small dataset.
                 // It's recommended to run for at least 5 minutes ("5m") otherwise.
-                .withTerminationSpentLimit(Duration.ofSeconds(100)));
+                .withTerminationSpentLimit(Duration.ofSeconds(5)));
 
         // Load the problem
         TaskSolution problem = generateDemoData();
@@ -41,7 +40,7 @@ public class TaskSolutionApp {
 
     private static TaskSolution generateDemoData() {
         Device rgv = new Device(1, "RGV001", "RGV001", rgvAbility(1, "RGV001"));
-        Device rgv2 = new Device(2, "RGV001", "RGV001", rgvAbility(1, "RGV001"));
+        Device rgv2 = new Device(2, "RGV002", "RGV002", rgvAbility(2, "RGV002"));
 
 //        Device stack = new Device();
 //        stack.setDeviceId(1);
@@ -64,9 +63,9 @@ public class TaskSolutionApp {
             //放
             subTaskList.add(generateSubTask(i, taskCode, 5, 2));
         }
-
+//        Collections.shuffle(subTaskList);
         TaskSolution taskSolution = new TaskSolution();
-        taskSolution.setDeviceList(Lists.newArrayList(rgv));
+        taskSolution.setDeviceList(Lists.newArrayList(rgv, rgv2));
         taskSolution.setSubTaskList(subTaskList);
         return taskSolution;
     }
