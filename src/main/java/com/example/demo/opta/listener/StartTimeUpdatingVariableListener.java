@@ -1,13 +1,16 @@
 package com.example.demo.opta.listener;
 
 import com.example.demo.opta.entity.Device;
+import com.example.demo.opta.entity.DeviceAbility;
 import com.example.demo.opta.entity.SubTask;
 import com.example.demo.opta.solution.TaskSolution;
 import org.optaplanner.core.api.domain.variable.ListVariableListener;
 import org.optaplanner.core.api.score.director.ScoreDirector;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 public class StartTimeUpdatingVariableListener implements ListVariableListener<TaskSolution, Device, SubTask> {
 
@@ -51,7 +54,7 @@ public class StartTimeUpdatingVariableListener implements ListVariableListener<T
     protected void updateStartTime(ScoreDirector<TaskSolution> scoreDirector, Device device, int index) {
         List<SubTask> tasks = device.getSubTaskList();
         Integer previousEndTime = index == 0 ? Integer.valueOf(0) : tasks.get(index - 1).getPlanEndTime();
-
+        Map<Integer, Integer> abilityTimeCostMap = device.getDeviceAbilitySet().stream().collect(Collectors.toMap(DeviceAbility::getAction, DeviceAbility::getTimeCost));
         for (int i = index; i < tasks.size(); i++) {
             SubTask t = tasks.get(i);
             Integer startTime = previousEndTime;
@@ -59,7 +62,7 @@ public class StartTimeUpdatingVariableListener implements ListVariableListener<T
                 scoreDirector.beforeVariableChanged(t, "planStartTime");
                 t.setPlanStartTime(startTime);
                 //todo ，临时随意设置
-                t.setPlanEndTime(startTime + 2);
+                t.setPlanEndTime(startTime + abilityTimeCostMap.getOrDefault(t.getAction(), 2));
                 scoreDirector.afterVariableChanged(t, "planStartTime");
             }
             previousEndTime = t.getPlanEndTime();

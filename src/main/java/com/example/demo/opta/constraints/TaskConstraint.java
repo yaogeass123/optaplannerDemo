@@ -10,6 +10,7 @@ import org.optaplanner.core.api.score.stream.ConstraintProvider;
 import org.springframework.util.CollectionUtils;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 
 public class TaskConstraint implements ConstraintProvider {
@@ -25,7 +26,8 @@ public class TaskConstraint implements ConstraintProvider {
                 timeConstraint(constraintFactory),
                 taskOrderConstraint(constraintFactory),
                 minimizeMakespan(constraintFactory),
-                deviceTaskConstraint(constraintFactory)
+                deviceTaskConstraint(constraintFactory),
+                taskConsecutiveConstraint(constraintFactory)
         };
     }
 
@@ -84,4 +86,15 @@ public class TaskConstraint implements ConstraintProvider {
                 .penalize(BendableScore.ofHard(BENDABLE_SCORE_HARD_LEVELS_SIZE, BENDABLE_SCORE_SOFT_LEVELS_SIZE, 0, 1))
                 .asConstraint("deviceTaskConstraint");
     }
+
+    private Constraint taskConsecutiveConstraint(ConstraintFactory constraintFactory) {
+        //同一个父任务只能由一台设备运行
+        return constraintFactory.forEachUniquePair(SubTask.class)
+                .filter((o1, o2) -> o1.getTaskCode().equals(o2.getTaskCode()))
+                .filter((o1, o2) -> o1.getSort() == o2.getSort() + 1)
+                .filter((o1, o2) -> !Objects.equals(o1.getPlanEndTime(), o2.getPlanStartTime()))
+                .penalize(BendableScore.ofHard(BENDABLE_SCORE_HARD_LEVELS_SIZE, BENDABLE_SCORE_SOFT_LEVELS_SIZE, 0, 1))
+                .asConstraint("taskConsecutiveConstraint");
+    }
+
 }

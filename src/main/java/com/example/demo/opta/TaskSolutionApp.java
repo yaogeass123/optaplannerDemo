@@ -8,15 +8,15 @@ import com.example.demo.opta.solution.TaskSolution;
 import com.google.common.collect.Lists;
 import org.optaplanner.core.api.solver.Solver;
 import org.optaplanner.core.api.solver.SolverFactory;
-import org.optaplanner.core.config.exhaustivesearch.ExhaustiveSearchPhaseConfig;
-import org.optaplanner.core.config.localsearch.LocalSearchPhaseConfig;
-import org.optaplanner.core.config.solver.EnvironmentMode;
 import org.optaplanner.core.config.solver.SolverConfig;
 
 import java.time.Duration;
-import java.util.*;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 public class TaskSolutionApp {
+
 
     public static void main(String[] args) {
         SolverFactory<TaskSolution> solverFactory = SolverFactory.create(new SolverConfig()
@@ -139,6 +139,44 @@ public class TaskSolutionApp {
     }
 
     public static void print(TaskSolution taskSolution) {
+        List<Device> deviceList = taskSolution.getDeviceList();
+        int maxTime = 0;
+        System.out.printf("%-10s|", "|");
+        for (Device device : deviceList) {
+            maxTime = Math.max(maxTime, device.getEndTime());
+            System.out.printf("%-20s|", device.getDeviceName());
+        }
+        System.out.println();
+        for (int i = 0; i < maxTime; i++) {
+            int start = i;
+            int end = i + 1;
+            System.out.printf("%-10s|", start + "-" + end);
+            for (Device device : deviceList) {
+                List<SubTask> taskList = device.getSubTaskList();
+                if (taskList.isEmpty()) {
+                    System.out.printf("%-20s|", "|");
+                    continue;
+                }
+                SubTask in = null;
+                for (SubTask subTask : taskList) {
+                    if (subTask.getPlanStartTime() == null) {
+                        continue;
+                    }
+                    if (subTask.getPlanStartTime() <= start && subTask.getPlanEndTime() >= end) {
+                        in = subTask;
+                        break;
+                    }
+
+                }
+                if (in == null) {
+                    System.out.printf("%-20s|", "-");
+                } else {
+                    System.out.printf("%-20s|", in.getSubTaskName());
+                }
+            }
+            System.out.println();
+        }
+
 
     }
 
