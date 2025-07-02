@@ -12,6 +12,11 @@ import org.springframework.util.CollectionUtils;
 import java.util.Objects;
 import java.util.Set;
 
+/**
+ * 约束条件
+ *
+ * @author yaochenguang
+ */
 public class TaskConstraint implements ConstraintProvider {
 
     private static final int BENDABLE_SCORE_HARD_LEVELS_SIZE = 1;

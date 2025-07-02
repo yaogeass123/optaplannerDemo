@@ -2,6 +2,11 @@ package com.example.demo.opta.entity;
 
 import org.optaplanner.core.api.domain.lookup.PlanningId;
 
+/**
+ * id
+ *
+ * @author yaochenguang
+ */
 public abstract class AbstractPersistable {
 
     protected Long id;

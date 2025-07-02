@@ -14,6 +14,11 @@ import org.optaplanner.core.api.domain.variable.ShadowVariable;
 
 import java.time.LocalDateTime;
 
+/**
+ * 解决方案 任务
+ *
+ * @author yaochenguang
+ */
 @Setter
 @Getter
 @NoArgsConstructor

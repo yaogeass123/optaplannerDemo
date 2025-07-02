@@ -16,6 +16,11 @@ import org.springframework.util.CollectionUtils;
 import java.util.List;
 import java.util.Set;
 
+/**
+ * 解决方案 设备
+ *
+ * @author yaochenguang
+ */
 @Setter
 @Getter
 @NoArgsConstructor

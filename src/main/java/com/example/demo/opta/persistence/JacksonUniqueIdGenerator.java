@@ -54,6 +54,8 @@ import com.fasterxml.jackson.annotation.ObjectIdGenerators.UUIDGenerator;
  * The implementation is similar in principle to {@link UUIDGenerator}, but without the long and undescriptive UUIDs.
  * Works only for children of {@link AbstractPersistable}.
  * No two such classes must have the same {@link Class#getSimpleName()}.
+ *
+ * @author yaochengaung
  */
 public final class JacksonUniqueIdGenerator extends ObjectIdGenerator<String> {
 
