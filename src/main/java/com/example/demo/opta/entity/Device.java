@@ -1,12 +1,15 @@
 package com.example.demo.opta.entity;
 
+import com.example.demo.opta.dto.DeviceAbilityDTO;
 import com.example.demo.opta.persistence.JacksonUniqueIdGenerator;
 import com.fasterxml.jackson.annotation.JsonIdentityInfo;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.google.common.collect.Lists;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import org.optaplanner.core.api.domain.entity.PlanningEntity;
-import org.optaplanner.core.api.domain.variable.InverseRelationShadowVariable;
 import org.optaplanner.core.api.domain.variable.PlanningListVariable;
 import org.springframework.util.CollectionUtils;
 
@@ -30,9 +33,9 @@ public class Device extends AbstractPersistable {
     @PlanningListVariable
     private List<SubTask> subTaskList;
 
-    private Set<DeviceAbility> deviceAbilitySet;
+    private Set<DeviceAbilityDTO> deviceAbilitySet;
 
-    public Device(Integer deviceId, String deviceCode, String deviceName, Set<DeviceAbility> deviceAbilitySet) {
+    public Device(Integer deviceId, String deviceCode, String deviceName, Set<DeviceAbilityDTO> deviceAbilitySet) {
         super.id = Long.valueOf(deviceId);
         this.deviceId = deviceId;
         this.deviceCode = deviceCode;

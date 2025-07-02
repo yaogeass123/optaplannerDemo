@@ -2,7 +2,6 @@ package com.example.demo.opta;
 
 import com.example.demo.opta.constraints.TaskConstraint;
 import com.example.demo.opta.entity.Device;
-import com.example.demo.opta.entity.DeviceAbility;
 import com.example.demo.opta.entity.SubTask;
 import com.example.demo.opta.solution.TaskSolution;
 import com.google.common.collect.Lists;
@@ -11,9 +10,7 @@ import org.optaplanner.core.api.solver.SolverFactory;
 import org.optaplanner.core.config.solver.SolverConfig;
 
 import java.time.Duration;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 public class TaskSolutionApp {
 
@@ -39,8 +36,8 @@ public class TaskSolutionApp {
     }
 
     private static TaskSolution generateDemoData() {
-        Device rgv = new Device(1, "RGV001", "RGV001", rgvAbility(1, "RGV001"));
-        Device rgv2 = new Device(2, "RGV002", "RGV002", rgvAbility(2, "RGV002"));
+//        Device rgv = new Device(1, "RGV001", "RGV001", rgvAbility(1, "RGV001"));
+//        Device rgv2 = new Device(2, "RGV002", "RGV002", rgvAbility(2, "RGV002"));
 
 //        Device stack = new Device();
 //        stack.setDeviceId(1);
@@ -50,93 +47,93 @@ public class TaskSolutionApp {
 
         //生成n拆解任务
         List<SubTask> subTaskList = Lists.newArrayList();
-        for (int i = 0; i < 2; i++) {
-            String taskCode = "TASK" + i;
-            //拿
-            subTaskList.add(generateSubTask(i, taskCode, 1, 1));
-            //运
-            subTaskList.add(generateSubTask(i, taskCode, 2, 0));
-            //扫
-            subTaskList.add(generateSubTask(i, taskCode, 3, 4));
-            //运
-            subTaskList.add(generateSubTask(i, taskCode, 4, 0));
-            //放
-            subTaskList.add(generateSubTask(i, taskCode, 5, 2));
-        }
+//        for (int i = 0; i < 2; i++) {
+//            String taskCode = "TASK" + i;
+//            //拿
+//            subTaskList.add(generateSubTask(i, taskCode, 1, 1));
+//            //运
+//            subTaskList.add(generateSubTask(i, taskCode, 2, 0));
+//            //扫
+//            subTaskList.add(generateSubTask(i, taskCode, 3, 4));
+//            //运
+//            subTaskList.add(generateSubTask(i, taskCode, 4, 0));
+//            //放
+//            subTaskList.add(generateSubTask(i, taskCode, 5, 2));
+//        }
 //        Collections.shuffle(subTaskList);
         TaskSolution taskSolution = new TaskSolution();
-        taskSolution.setDeviceList(Lists.newArrayList(rgv, rgv2));
-        taskSolution.setSubTaskList(subTaskList);
+//        taskSolution.setDeviceList(Lists.newArrayList(rgv, rgv2));
+//        taskSolution.setSubTaskList(subTaskList);
         return taskSolution;
     }
 
-    private static SubTask generateSubTask(Integer taskId, String taskCode, Integer p, Integer action) {
-        return new SubTask(taskId * 10 + p, taskCode + "-" + p, taskCode + "-" + p,
-                taskId, taskCode, taskCode, action, p, "Material" + taskId);
-    }
-
-    private static Set<DeviceAbility> rgvAbility(Integer deviceId, String deviceCode) {
-        Set<DeviceAbility> abilitySet = new HashSet<>();
-        abilitySet.add(move(deviceId, deviceCode, 2));
-        abilitySet.add(get(deviceId, deviceCode, 1));
-        abilitySet.add(put(deviceId, deviceCode, 1));
-        abilitySet.add(scan(deviceId, deviceCode, 1));
-        return abilitySet;
-    }
-
-    private static Set<DeviceAbility> stackAbility(Integer deviceId, String deviceCode) {
-        Set<DeviceAbility> abilitySet = new HashSet<>();
-        abilitySet.add(move(deviceId, deviceCode, 2));
-        abilitySet.add(get(deviceId, deviceCode, 1));
-        abilitySet.add(put(deviceId, deviceCode, 1));
-        return abilitySet;
-    }
-
-    private static DeviceAbility move(Integer deviceId, String deviceCode, Integer timeCost) {
-        DeviceAbility ability = new DeviceAbility();
-        ability.setAction(0);
-        ability.setDeviceId(deviceId);
-        ability.setDeviceCode(deviceCode);
-        ability.setTimeCost(timeCost);
-        return ability;
-    }
-
-    private static DeviceAbility get(Integer deviceId, String deviceCode, Integer timeCost) {
-        DeviceAbility ability = new DeviceAbility();
-        ability.setAction(1);
-        ability.setDeviceId(deviceId);
-        ability.setDeviceCode(deviceCode);
-        ability.setTimeCost(timeCost);
-        return ability;
-    }
-
-
-    private static DeviceAbility put(Integer deviceId, String deviceCode, Integer timeCost) {
-        DeviceAbility ability = new DeviceAbility();
-        ability.setAction(2);
-        ability.setDeviceId(deviceId);
-        ability.setDeviceCode(deviceCode);
-        ability.setTimeCost(timeCost);
-        return ability;
-    }
-
-    private static DeviceAbility locate(Integer deviceId, String deviceCode, Integer timeCost) {
-        DeviceAbility ability = new DeviceAbility();
-        ability.setAction(3);
-        ability.setDeviceId(deviceId);
-        ability.setDeviceCode(deviceCode);
-        ability.setTimeCost(timeCost);
-        return ability;
-    }
-
-    private static DeviceAbility scan(Integer deviceId, String deviceCode, Integer timeCost) {
-        DeviceAbility ability = new DeviceAbility();
-        ability.setAction(4);
-        ability.setDeviceId(deviceId);
-        ability.setDeviceCode(deviceCode);
-        ability.setTimeCost(timeCost);
-        return ability;
-    }
+//    private static SubTask generateSubTask(Integer taskId, String taskCode, Integer p, Integer action) {
+//        return new SubTask(taskId * 10 + p, taskCode + "-" + p, taskCode + "-" + p,
+//                taskId, taskCode, taskCode, action, p, "Material" + taskId);
+//    }
+//
+//    private static Set<DeviceAbility> rgvAbility(Integer deviceId, String deviceCode) {
+//        Set<DeviceAbility> abilitySet = new HashSet<>();
+//        abilitySet.add(move(deviceId, deviceCode, 2));
+//        abilitySet.add(get(deviceId, deviceCode, 1));
+//        abilitySet.add(put(deviceId, deviceCode, 1));
+//        abilitySet.add(scan(deviceId, deviceCode, 1));
+//        return abilitySet;
+//    }
+//
+//    private static Set<DeviceAbility> stackAbility(Integer deviceId, String deviceCode) {
+//        Set<DeviceAbility> abilitySet = new HashSet<>();
+//        abilitySet.add(move(deviceId, deviceCode, 2));
+//        abilitySet.add(get(deviceId, deviceCode, 1));
+//        abilitySet.add(put(deviceId, deviceCode, 1));
+//        return abilitySet;
+//    }
+//
+//    private static DeviceAbility move(Integer deviceId, String deviceCode, Integer timeCost) {
+//        DeviceAbility ability = new DeviceAbility();
+//        ability.setAction(0);
+//        ability.setDeviceId(deviceId);
+//        ability.setDeviceCode(deviceCode);
+//        ability.setTimeCost(timeCost);
+//        return ability;
+//    }
+//
+//    private static DeviceAbility get(Integer deviceId, String deviceCode, Integer timeCost) {
+//        DeviceAbility ability = new DeviceAbility();
+//        ability.setAction(1);
+//        ability.setDeviceId(deviceId);
+//        ability.setDeviceCode(deviceCode);
+//        ability.setTimeCost(timeCost);
+//        return ability;
+//    }
+//
+//
+//    private static DeviceAbility put(Integer deviceId, String deviceCode, Integer timeCost) {
+//        DeviceAbility ability = new DeviceAbility();
+//        ability.setAction(2);
+//        ability.setDeviceId(deviceId);
+//        ability.setDeviceCode(deviceCode);
+//        ability.setTimeCost(timeCost);
+//        return ability;
+//    }
+//
+//    private static DeviceAbility locate(Integer deviceId, String deviceCode, Integer timeCost) {
+//        DeviceAbility ability = new DeviceAbility();
+//        ability.setAction(3);
+//        ability.setDeviceId(deviceId);
+//        ability.setDeviceCode(deviceCode);
+//        ability.setTimeCost(timeCost);
+//        return ability;
+//    }
+//
+//    private static DeviceAbility scan(Integer deviceId, String deviceCode, Integer timeCost) {
+//        DeviceAbility ability = new DeviceAbility();
+//        ability.setAction(4);
+//        ability.setDeviceId(deviceId);
+//        ability.setDeviceCode(deviceCode);
+//        ability.setTimeCost(timeCost);
+//        return ability;
+//    }
 
     public static void print(TaskSolution taskSolution) {
         List<Device> deviceList = taskSolution.getDeviceList();

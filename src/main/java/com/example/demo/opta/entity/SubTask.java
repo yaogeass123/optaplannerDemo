@@ -1,5 +1,6 @@
 package com.example.demo.opta.entity;
 
+import com.example.demo.opta.dto.NodeDTO;
 import com.example.demo.opta.listener.StartTimeUpdatingVariableListener;
 import com.example.demo.opta.persistence.JacksonUniqueIdGenerator;
 import com.fasterxml.jackson.annotation.JsonIdentityInfo;
@@ -10,6 +11,8 @@ import lombok.Setter;
 import org.optaplanner.core.api.domain.entity.PlanningEntity;
 import org.optaplanner.core.api.domain.variable.InverseRelationShadowVariable;
 import org.optaplanner.core.api.domain.variable.ShadowVariable;
+
+import java.time.LocalDateTime;
 
 @Setter
 @Getter
@@ -31,18 +34,13 @@ public class SubTask extends AbstractPersistable {
 
     private String taskName;
 
-    /**
-     * 任务动作 0：移动 1：抓取 2:放置 3：扫码 4：3D扫描
-     */
-    private Integer action;
-
     private Integer sort;
 
-    private Node start;
+    private NodeDTO sourceNode;
 
-    private Node end;
+    private NodeDTO targetNode;
 
-    private String materialCode;
+    private LocalDateTime createOn;
 
     @InverseRelationShadowVariable(sourceVariableName = "subTaskList")
     private Device device;
@@ -55,7 +53,7 @@ public class SubTask extends AbstractPersistable {
 
 
     public SubTask(Integer subTaskId, String subTaskName, String subTaskCode, Integer taskId, String taskCode,
-                   String taskName, Integer action, Integer sort, String materialCode) {
+                   String taskName, Integer sort, NodeDTO sourceNode, NodeDTO targetNode, LocalDateTime createOn) {
         super.id = Long.valueOf(subTaskId);
         this.subTaskId = subTaskId;
         this.subTaskName = subTaskName;
@@ -63,9 +61,10 @@ public class SubTask extends AbstractPersistable {
         this.taskId = taskId;
         this.taskCode = taskCode;
         this.taskName = taskName;
-        this.action = action;
         this.sort = sort;
-        this.materialCode = materialCode;
+        this.sourceNode = sourceNode;
+        this.targetNode = targetNode;
+        this.createOn = createOn;
     }
 
 }
