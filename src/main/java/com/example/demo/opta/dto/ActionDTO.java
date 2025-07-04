@@ -1,5 +1,6 @@
 package com.example.demo.opta.dto;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
 
 /**
@@ -8,6 +9,7 @@ import lombok.Data;
  * @author yaochenguang
  */
 @Data
+@AllArgsConstructor
 public class ActionDTO {
 
     /**

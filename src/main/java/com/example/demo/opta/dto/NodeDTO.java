@@ -51,7 +51,8 @@ public class NodeDTO {
         NodeDTO nodeDTO = (NodeDTO) o;
         return Objects.equals(x, nodeDTO.x) &&
                 Objects.equals(y, nodeDTO.y) &&
-                Objects.equals(z, nodeDTO.z);
+                Objects.equals(z, nodeDTO.z) &&
+                Objects.equals(nodeType, nodeDTO.nodeType);
     }
 
     @Override

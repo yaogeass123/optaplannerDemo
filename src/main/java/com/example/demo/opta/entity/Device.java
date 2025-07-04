@@ -13,6 +13,7 @@ import org.optaplanner.core.api.domain.entity.PlanningEntity;
 import org.optaplanner.core.api.domain.variable.PlanningListVariable;
 import org.springframework.util.CollectionUtils;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -40,13 +41,13 @@ public class Device extends AbstractPersistable {
 
     private Set<DeviceAbilityDTO> deviceAbilitySet;
 
-    public Device(Integer deviceId, String deviceCode, String deviceName, Set<DeviceAbilityDTO> deviceAbilitySet) {
+    public Device(Integer deviceId, String deviceCode, String deviceName) {
         super.id = Long.valueOf(deviceId);
         this.deviceId = deviceId;
         this.deviceCode = deviceCode;
         this.deviceName = deviceName;
         this.subTaskList = Lists.newArrayList();
-        this.deviceAbilitySet = deviceAbilitySet;
+        this.deviceAbilitySet = new HashSet<>();
     }
 
 

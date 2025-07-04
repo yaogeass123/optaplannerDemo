@@ -20,13 +20,14 @@ import java.util.Set;
 public class TaskConstraint implements ConstraintProvider {
 
     private static final int BENDABLE_SCORE_HARD_LEVELS_SIZE = 1;
+
     private static final int BENDABLE_SCORE_SOFT_LEVELS_SIZE = 4;
 
 
     @Override
     public Constraint[] defineConstraints(ConstraintFactory constraintFactory) {
         return new Constraint[]{
-//                abilityConstraint(constraintFactory),
+                abilityConstraint(constraintFactory),
                 timeConstraint(constraintFactory),
                 taskOrderConstraint(constraintFactory),
                 minimizeMakespan(constraintFactory),
@@ -54,7 +55,7 @@ public class TaskConstraint implements ConstraintProvider {
                     }
                     return true;
                 })
-                .penalize(BendableScore.ofHard(BENDABLE_SCORE_HARD_LEVELS_SIZE, BENDABLE_SCORE_SOFT_LEVELS_SIZE, 0, 1))
+                .penalize(BendableScore.ofHard(BENDABLE_SCORE_HARD_LEVELS_SIZE, BENDABLE_SCORE_SOFT_LEVELS_SIZE, 0, 10))
                 .asConstraint("abilityConstraint");
     }
 
@@ -74,7 +75,7 @@ public class TaskConstraint implements ConstraintProvider {
                 .filter((o1, o2) -> o1.getDevice() != null && o2.getDevice() != null)
                 .filter((o1, o2) -> o1.getTaskCode().equals(o2.getTaskCode()))
                 .filter((o1, o2) -> o1.getSort() < o2.getSort() && o1.getPlanStartTime() > o2.getPlanStartTime())
-                .penalize(BendableScore.ofHard(BENDABLE_SCORE_HARD_LEVELS_SIZE, BENDABLE_SCORE_SOFT_LEVELS_SIZE, 0, 1))
+                .penalize(BendableScore.ofHard(BENDABLE_SCORE_HARD_LEVELS_SIZE, BENDABLE_SCORE_SOFT_LEVELS_SIZE, 0, 2))
                 .asConstraint("taskOrderConstraint");
     }
 
