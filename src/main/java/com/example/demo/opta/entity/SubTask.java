@@ -47,6 +47,11 @@ public class SubTask extends AbstractPersistable {
 
     private LocalDateTime createOn;
 
+    /**
+     * 依赖的任务
+     */
+    private SubTask rellyOnSubTask;
+
     @InverseRelationShadowVariable(sourceVariableName = "subTaskList")
     private Device device;
 

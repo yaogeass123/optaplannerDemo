@@ -4,6 +4,7 @@ import com.example.demo.opta.dto.DeviceAbilityDTO;
 import com.example.demo.opta.entity.Device;
 import com.example.demo.opta.entity.SubTask;
 import org.optaplanner.core.api.score.buildin.bendable.BendableScore;
+import org.optaplanner.core.api.score.buildin.bendablelong.BendableLongScore;
 import org.optaplanner.core.api.score.stream.Constraint;
 import org.optaplanner.core.api.score.stream.ConstraintFactory;
 import org.optaplanner.core.api.score.stream.ConstraintProvider;
@@ -30,9 +31,9 @@ public class TaskConstraint implements ConstraintProvider {
                 abilityConstraint(constraintFactory),
                 timeConstraint(constraintFactory),
                 taskOrderConstraint(constraintFactory),
-                minimizeMakespan(constraintFactory),
                 deviceTaskConstraint(constraintFactory),
-                taskConsecutiveConstraint(constraintFactory)
+                taskConsecutiveConstraint(constraintFactory),
+                minimizeMakespan(constraintFactory),
         };
     }
 
@@ -55,7 +56,7 @@ public class TaskConstraint implements ConstraintProvider {
                     }
                     return true;
                 })
-                .penalize(BendableScore.ofHard(BENDABLE_SCORE_HARD_LEVELS_SIZE, BENDABLE_SCORE_SOFT_LEVELS_SIZE, 0, 10))
+                .penalize(BendableLongScore.ofHard(BENDABLE_SCORE_HARD_LEVELS_SIZE, BENDABLE_SCORE_SOFT_LEVELS_SIZE, 0, 10))
                 .asConstraint("abilityConstraint");
     }
 
@@ -65,7 +66,7 @@ public class TaskConstraint implements ConstraintProvider {
                 .filter((o1, o2) -> o1.getDevice() != null && o2.getDevice() != null)
                 .filter((o1, o2) -> o1.getDevice().getDeviceId().equals(o2.getDevice().getDeviceId()))
                 .filter((o1, o2) -> o1.getPlanEndTime() > o2.getPlanStartTime() && o1.getPlanStartTime() < o2.getPlanEndTime())
-                .penalize(BendableScore.ofHard(BENDABLE_SCORE_HARD_LEVELS_SIZE, BENDABLE_SCORE_SOFT_LEVELS_SIZE, 0, 2))
+                .penalize(BendableLongScore.ofHard(BENDABLE_SCORE_HARD_LEVELS_SIZE, BENDABLE_SCORE_SOFT_LEVELS_SIZE, 0, 2))
                 .asConstraint("timeConstraint");
     }
 
@@ -75,15 +76,15 @@ public class TaskConstraint implements ConstraintProvider {
                 .filter((o1, o2) -> o1.getDevice() != null && o2.getDevice() != null)
                 .filter((o1, o2) -> o1.getTaskCode().equals(o2.getTaskCode()))
                 .filter((o1, o2) -> o1.getSort() < o2.getSort() && o1.getPlanStartTime() > o2.getPlanStartTime())
-                .penalize(BendableScore.ofHard(BENDABLE_SCORE_HARD_LEVELS_SIZE, BENDABLE_SCORE_SOFT_LEVELS_SIZE, 0, 2))
+                .penalize(BendableLongScore.ofHard(BENDABLE_SCORE_HARD_LEVELS_SIZE, BENDABLE_SCORE_SOFT_LEVELS_SIZE, 0, 2))
                 .asConstraint("taskOrderConstraint");
     }
 
     private Constraint minimizeMakespan(ConstraintFactory constraintFactory) {
         //总时长最小
         return constraintFactory.forEach(Device.class)
-                .penalize(BendableScore.ofSoft(BENDABLE_SCORE_HARD_LEVELS_SIZE, BENDABLE_SCORE_SOFT_LEVELS_SIZE, 1, 1),
-                        device -> device.getEndTime() * device.getEndTime())
+                .penalizeLong(BendableLongScore.ofSoft(BENDABLE_SCORE_HARD_LEVELS_SIZE, BENDABLE_SCORE_SOFT_LEVELS_SIZE, 1, 1),
+                        device -> (long) device.getEndTime() * device.getEndTime())
                 .asConstraint("Minimize makespan, latest ending employee first");
     }
 
@@ -93,7 +94,7 @@ public class TaskConstraint implements ConstraintProvider {
                 .filter((o1, o2) -> o1.getDevice() != null && o2.getDevice() != null)
                 .filter((o1, o2) -> o1.getTaskCode().equals(o2.getTaskCode()))
                 .filter((o1, o2) -> !o1.getDevice().getDeviceId().equals(o2.getDevice().getDeviceId()))
-                .penalize(BendableScore.ofHard(BENDABLE_SCORE_HARD_LEVELS_SIZE, BENDABLE_SCORE_SOFT_LEVELS_SIZE, 0, 1))
+                .penalize(BendableLongScore.ofHard(BENDABLE_SCORE_HARD_LEVELS_SIZE, BENDABLE_SCORE_SOFT_LEVELS_SIZE, 0, 1))
                 .asConstraint("deviceTaskConstraint");
     }
 
@@ -103,7 +104,7 @@ public class TaskConstraint implements ConstraintProvider {
                 .filter((o1, o2) -> o1.getTaskCode().equals(o2.getTaskCode()))
                 .filter((o1, o2) -> o1.getSort() == o2.getSort() + 1)
                 .filter((o1, o2) -> !Objects.equals(o1.getPlanEndTime(), o2.getPlanStartTime()))
-                .penalize(BendableScore.ofHard(BENDABLE_SCORE_HARD_LEVELS_SIZE, BENDABLE_SCORE_SOFT_LEVELS_SIZE, 0, 1))
+                .penalize(BendableLongScore.ofHard(BENDABLE_SCORE_HARD_LEVELS_SIZE, BENDABLE_SCORE_SOFT_LEVELS_SIZE, 0, 1))
                 .asConstraint("taskConsecutiveConstraint");
     }
 

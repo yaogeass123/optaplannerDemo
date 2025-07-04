@@ -32,7 +32,7 @@ public class TaskSolutionApp {
 //                .withPhases(new ConstructionHeuristicPhaseConfig(), new LocalSearchPhaseConfig())
                 // The solver runs only for 5 seconds on this small dataset.
                 // It's recommended to run for at least 5 minutes ("5m") otherwise.
-                .withTerminationSpentLimit(Duration.ofSeconds(30)));
+                .withTerminationSpentLimit(Duration.ofSeconds(10)));
 
         // Load the problem
         TaskSolution problem = generateDemoData();
@@ -64,12 +64,28 @@ public class TaskSolutionApp {
 
         //生成n子任务
         List<SubTask> subTaskList = Lists.newArrayList();
-        subTaskList.add(new SubTask(1, "RK1-1", "RK1-1", 1, "RK1", "Rk1", 1, physicalNode(1, 1, 0), scanNode(1, 11, 0), null));
-        subTaskList.add(new SubTask(2, "RK1-2", "RK1-2", 1, "RK1", "Rk1", 2, scanNode(1, 11, 0), physicalNode(1, 7, 0), null));
-        subTaskList.add(new SubTask(3, "RK1-3", "RK1-3", 1, "RK1", "Rk1", 3, physicalNode(1, 7, 0), physicalNode(1000, 1000, 0), null));
-        subTaskList.add(new SubTask(4, "RK2-1", "RK2-1", 2, "RK2", "Rk2", 1, physicalNode(1, 1, 0), scanNode(1, 11, 0), null));
-        subTaskList.add(new SubTask(5, "RK2-2", "RK2-2", 2, "RK2", "Rk2", 2, scanNode(1, 11, 0), physicalNode(1, 9, 0), null));
-        subTaskList.add(new SubTask(6, "RK2-3", "RK2-3", 2, "RK2", "Rk2", 3, physicalNode(1, 9, 0), physicalNode(2000, 2000, 0), null));
+        SubTask rk1 = new SubTask(1, "RK1-1", "RK1-1", 1, "RK1", "Rk1", 1,
+                physicalNode(1, 1, 0), scanNode(1, 11, 0), null);
+        SubTask rk2 = new SubTask(2, "RK1-2", "RK1-2", 1, "RK1", "Rk1", 2,
+                scanNode(1, 11, 0), physicalNode(1, 7, 0), null);
+        rk2.setRellyOnSubTask(rk1);
+        SubTask rk3 = new SubTask(3, "RK1-3", "RK1-3", 1, "RK1", "Rk1", 3,
+                physicalNode(1, 7, 0), physicalNode(1000, 1000, 0), null);
+        rk3.setRellyOnSubTask(rk2);
+        subTaskList.add(rk1);
+        subTaskList.add(rk2);
+        subTaskList.add(rk3);
+        SubTask rk4 = new SubTask(4, "RK2-1", "RK2-1", 2, "RK2", "Rk2", 1,
+                physicalNode(1, 1, 0), scanNode(1, 11, 0), null);
+        SubTask rk5 = new SubTask(5, "RK2-2", "RK2-2", 2, "RK2", "Rk2", 2,
+                scanNode(1, 11, 0), physicalNode(1, 9, 0), null);
+        rk5.setRellyOnSubTask(rk4);
+        SubTask rk6 = new SubTask(6, "RK2-3", "RK2-3", 2, "RK2", "Rk2", 3,
+                physicalNode(1, 9, 0), physicalNode(2000, 2000, 0), null);
+        rk6.setRellyOnSubTask(rk5);
+        subTaskList.add(rk4);
+        subTaskList.add(rk5);
+        subTaskList.add(rk6);
         TaskSolution taskSolution = new TaskSolution();
         taskSolution.setDeviceList(Lists.newArrayList(rgv, stacker1, stacker2));
         taskSolution.setSubTaskList(subTaskList);

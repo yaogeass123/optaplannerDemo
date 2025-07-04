@@ -10,7 +10,7 @@ import org.optaplanner.core.api.domain.solution.PlanningScore;
 import org.optaplanner.core.api.domain.solution.PlanningSolution;
 import org.optaplanner.core.api.domain.solution.ProblemFactCollectionProperty;
 import org.optaplanner.core.api.domain.valuerange.ValueRangeProvider;
-import org.optaplanner.core.api.score.buildin.bendable.BendableScore;
+import org.optaplanner.core.api.score.buildin.bendablelong.BendableLongScore;
 
 import java.util.List;
 
@@ -41,7 +41,7 @@ public class TaskSolution extends AbstractPersistable {
      * 最终得分
      */
     @PlanningScore(bendableHardLevelsSize = 1, bendableSoftLevelsSize = 4)
-    private BendableScore score;
+    private BendableLongScore score;
 
 
 }

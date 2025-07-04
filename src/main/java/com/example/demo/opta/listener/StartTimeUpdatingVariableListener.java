@@ -27,6 +27,7 @@ public class StartTimeUpdatingVariableListener implements ListVariableListener<T
     public void afterListVariableElementUnassigned(ScoreDirector<TaskSolution> scoreDirector, SubTask subTask) {
         scoreDirector.beforeVariableChanged(subTask, "planStartTime");
         subTask.setPlanStartTime(null);
+        subTask.setPlanEndTime(null);
         scoreDirector.afterVariableChanged(subTask, "planStartTime");
     }
 
@@ -66,7 +67,8 @@ public class StartTimeUpdatingVariableListener implements ListVariableListener<T
         Set<DeviceAbilityDTO> abilities = device.getDeviceAbilitySet();
         for (int i = index; i < tasks.size(); i++) {
             SubTask t = tasks.get(i);
-            Integer startTime = previousEndTime;
+            Integer startTime = t.getRellyOnSubTask() == null || t.getRellyOnSubTask().getPlanEndTime() == null ?
+                    previousEndTime : Math.max(previousEndTime, t.getRellyOnSubTask().getPlanEndTime());
             if (!Objects.equals(t.getPlanStartTime(), startTime)) {
                 scoreDirector.beforeVariableChanged(t, "planStartTime");
                 t.setPlanStartTime(startTime);
